@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+ <meta charset="UTF-8">
+ <title>Order Confirmed! - Discovia</title>
+ <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+
+ <nav class="navbar">
+ <a class="nav-logo" href="/">Discovia</a>
+ <div class="nav-links">
+ <a href="/">Browse More</a>
+ </div>
+ </nav>
+
+ <main class="auth-page">
+ <div class="auth-card confirmation-card">
+ <div class="confirm-icon">&#10003;</div>
+ <h2>Order Confirmed!</h2>
+ <p class="auth-subtitle">Thanks, <strong>{{buyer_name}}</strong>! Your order is on its way.</p>
+
+ <div class="confirm-details">
+ <div class="confirm-row">
+ <span>Item</span>
+ <strong>{{item_name}}</strong>
+ </div>
+ <div class="confirm-row">
+ <span>Shipping</span>
+ <strong>{{shipping_method}}</strong>
+ </div>
+ <div class="confirm-row">
+ <span>Total Paid</span>
+ <strong>€{{total}}</strong>
+ </div>
+ </div>
+
+ <p class="confirm-note">A confirmation would normally be emailed to you. (This is a demo - no real email is sent!)</p>
+
+ <a href="/" class="btn-primary btn-full">Keep Browsing</a>
+ </div>
+ </main>
+
+ <footer class="footer">
+ <p>Discovia - Built with Python &amp; Airtable</p>
+ </footer>
+
+</body>
+</html>

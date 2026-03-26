@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="{{t_html_lang}}">
+<head>
+  <meta charset="UTF-8">
+  <title>{{t_shop_create_title}}</title>
+  <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+  <nav class="navbar">
+    <a class="nav-logo" href="/">Discovia</a>
+    <div class="nav-links">
+      <a href="/">{{t_nav_browse}}</a>
+      <a href="/logout">{{t_nav_logout}}</a>
+      <a href="/set-lang" class="btn-secondary btn-sm">{{t_lang_switch}}</a>
+    </div>
+  </nav>
+  <main class="auth-page">
+    <div class="auth-card">
+      <h2>{{t_shop_create_h2}}</h2>
+      <p class="auth-subtitle">{{t_shop_create_subtitle}}</p>
+      {{error}}
+      <form method="POST" action="/create-shop">
+        <label for="name">{{t_shop_create_name}}</label>
+        <input type="text" id="name" name="name" required>
+        <label for="description">{{t_shop_create_desc}} <span class="optional">{{t_shop_create_optional}}</span></label>
+        <textarea id="description" name="description" rows="4"></textarea>
+        <button type="submit" class="btn-primary btn-full">{{t_shop_create_btn}}</button>
+      </form>
+    </div>
+  </main>
+</body>
+</html>

@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+ <meta charset="UTF-8">
+ <title>Sign Up - Discovia</title>
+ <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+
+ <nav class="navbar">
+ <a class="nav-logo" href="/">Discovia</a>
+ <div class="nav-links">
+ <a href="/">Browse</a>
+ <a href="/login">Login</a>
+ </div>
+ </nav>
+
+ <main class="auth-page">
+ <div class="auth-card">
+ <h2>Create a Seller Account</h2>
+ <p class="auth-subtitle">Sign up to open your own disc golf shop and start selling!</p>
+
+ <!-- Error message (only shows if there's a problem) -->
+ {{error}}
+
+ <form method="POST" action="/signup">
+
+ <label for="username">Username</label>
+ <input type="text" id="username" name="username" placeholder="e.g. disc_dan" required>
+
+ <label for="email">Email Address</label>
+ <input type="email" id="email" name="email" placeholder="you@example.com" required>
+
+ <label for="password">Password</label>
+ <input type="password" id="password" name="password" placeholder="Choose a password" required>
+
+ <button type="submit" class="btn-primary btn-full">Create Account</button>
+ </form>
+
+ <p class="auth-switch">Already have an account? <a href="/login">Log in here</a></p>
+ </div>
+ </main>
+
+</body>
+</html>

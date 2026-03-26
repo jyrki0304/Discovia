@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+ <meta charset="UTF-8">
+ <title>My Dashboard - Discovia</title>
+ <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+
+ <nav class="navbar">
+ <a class="nav-logo" href="/">Discovia</a>
+ <div class="nav-links">
+ <a href="/">Browse</a>
+ <a href="/add-item">+ Add Item</a>
+ <a href="/logout">Logout</a>
+ </div>
+ </nav>
+
+ <main class="container">
+
+ <!-- ── Welcome Banner ── -->
+ <div class="dashboard-header">
+ <div>
+ <h1>Welcome back, {{username}}!</h1>
+ <p class="shop-name">Your shop: <strong>{{shop_name}}</strong></p>
+ <p class="shop-desc">{{shop_desc}}</p>
+ <a href="/shop/{{shop_id}}" class="btn-secondary btn-sm">View Public Shop →</a>
+ </div>
+ <div class="stats-row">
+ <div class="stat-box">
+ <span class="stat-number">{{item_count}}</span>
+ <span class="stat-label">Items Listed</span>
+ </div>
+ <div class="stat-box">
+ <span class="stat-number">{{order_count}}</span>
+ <span class="stat-label">Orders</span>
+ </div>
+ <div class="stat-box">
+ <span class="stat-number">€{{total_revenue}}</span>
+ <span class="stat-label">Revenue</span>
+ </div>
+ </div>
+ </div>
+
+ <!-- ── Items Table ── -->
+ <section class="dashboard-section">
+ <div class="section-header">
+ <h2>My Listings</h2>
+ <a href="/add-item" class="btn-primary btn-sm">+ Add Item</a>
+ </div>
+ <div class="table-wrapper">
+ <table class="data-table">
+ <thead>
+ <tr>
+ <th>Item Name</th>
+ <th>Category</th>
+ <th>Price</th>
+ <th>Condition</th>
+ <th>Stock</th>
+ <th>Action</th>
+ </tr>
+ </thead>
+ <tbody>
+ {{items_html}}
+ </tbody>
+ </table>
+ </div>
+ </section>
+
+ <!-- ── Orders Table ── -->
+ <section class="dashboard-section">
+ <h2>Orders Received</h2>
+ <div class="table-wrapper">
+ <table class="data-table">
+ <thead>
+ <tr>
+ <th>Item</th>
+ <th>Buyer Name</th>
+ <th>Buyer Email</th>
+ <th>Shipping</th>
+ <th>Total</th>
+ <th>Date</th>
+ </tr>
+ </thead>
+ <tbody>
+ {{orders_html}}
+ </tbody>
+ </table>
+ </div>
+ </section>
+
+ </main>
+
+ <footer class="footer">
+ <p>Discovia - Built with Python &amp; Airtable</p>
+ </footer>
+
+</body>
+</html>

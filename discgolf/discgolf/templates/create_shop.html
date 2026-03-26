@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+ <meta charset="UTF-8">
+ <title>Create Your Shop - Discovia</title>
+ <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+
+ <nav class="navbar">
+ <a class="nav-logo" href="/">Discovia</a>
+ <div class="nav-links">
+ <a href="/">Browse</a>
+ <a href="/logout">Logout</a>
+ </div>
+ </nav>
+
+ <main class="auth-page">
+ <div class="auth-card">
+ <h2>Create Your Shop</h2>
+ <p class="auth-subtitle">Hi <strong>{{username}}</strong>! Give your shop a name and description.</p>
+
+ {{error}}
+
+ <form method="POST" action="/create-shop">
+
+ <label for="name">Shop Name</label>
+ <input type="text" id="name" name="name" placeholder="e.g. Dan's Disc Den" required>
+
+ <label for="description">Description <span class="optional">(optional)</span></label>
+ <textarea id="description" name="description" rows="4"
+ placeholder="Tell buyers what you sell, your shipping policy, etc."></textarea>
+
+ <button type="submit" class="btn-primary btn-full">Open My Shop!</button>
+ </form>
+ </div>
+ </main>
+
+</body>
+</html>

@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="{{t_html_lang}}">
+<head>
+  <meta charset="UTF-8">
+  <title>{{name}} - Discovia</title>
+  <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+  <nav class="navbar">
+    <a class="nav-logo" href="/">Discovia</a>
+    <div class="nav-links">
+      <a href="/">{{t_nav_back_browse}}</a>
+      <a href="/favorites">{{t_nav_saved}}</a>
+      {{nav_extra}}
+      <a href="/set-lang" class="btn-secondary btn-sm">{{t_lang_switch}}</a>
+    </div>
+  </nav>
+  <main class="container">
+    <div class="item-detail-card">
+      <div class="item-detail-info">
+        <div class="item-detail-tags">
+          <span class="tag-category">{{category}}</span>
+          <span class="tag-condition">{{condition}}</span>
+        </div>
+        <h1 class="item-detail-name">{{name}}</h1>
+        <p class="item-detail-shop">{{t_detail_sold_by}} <a href="/shop/{{shop_id}}">{{shop_name}}</a></p>
+        <p class="item-detail-price">€{{price}}</p>
+        <p class="item-detail-desc">{{description}}</p>
+        <div class="item-specs">
+          <h3>{{t_detail_details}}</h3>
+          <table class="specs-table">
+            <tr><td>{{t_detail_brand}}</td><td>{{brand}}</td></tr>
+            <tr><td>{{t_detail_color}}</td><td>{{color}}</td></tr>
+            <tr><td>{{t_detail_weight}}</td><td>{{weight}}</td></tr>
+            <tr><td>{{t_detail_condition}}</td><td>{{condition}}</td></tr>
+            <tr><td>{{t_detail_in_stock}}</td><td>{{stock}}</td></tr>
+          </table>
+        </div>
+        <div class="item-detail-actions">
+          {{buy_btn}}
+          <a href="/favorite/{{item_id}}" class="btn-secondary">{{fav_label}}</a>
+        </div>
+      </div>
+      <div class="item-detail-image">
+        <div class="image-placeholder">🥏<p>{{name}}</p></div>
+      </div>
+    </div>
+  </main>
+  <footer class="footer"><p>{{t_footer}}</p></footer>
+</body>
+</html>

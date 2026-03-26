@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="{{t_html_lang}}">
+<head>
+  <meta charset="UTF-8">
+  <title>{{t_add_title}}</title>
+  <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+  <nav class="navbar">
+    <a class="nav-logo" href="/">Discovia</a>
+    <div class="nav-links">
+      <a href="/dashboard">{{t_nav_dashboard}}</a>
+      <a href="/logout">{{t_nav_logout}}</a>
+      <a href="/set-lang" class="btn-secondary btn-sm">{{t_lang_switch}}</a>
+    </div>
+  </nav>
+  <main class="form-page container">
+    <div class="form-card">
+      <h2>{{t_add_h2}}</h2>
+      <p class="auth-subtitle">{{t_add_listing_in}} <strong>{{shop_name}}</strong></p>
+      {{error}}
+      <form method="POST" action="/add-item">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="name">{{t_add_item_name}} <span class="required">*</span></label>
+            <input type="text" id="name" name="name" required>
+          </div>
+          <div class="form-group">
+            <label for="category">{{t_add_category}} <span class="required">*</span></label>
+            <select id="category" name="category" required>
+              <option value="">{{t_add_select}}</option>
+              <option value="disc">{{t_home_disc}}</option>
+              <option value="bag">{{t_home_bag}}</option>
+              <option value="accessory">{{t_home_accessory}}</option>
+            </select>
+          </div>
+        </div>
+        <label for="description">{{t_add_description}}</label>
+        <textarea id="description" name="description" rows="3"></textarea>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="price">{{t_add_price}} <span class="required">*</span></label>
+            <input type="number" id="price" name="price" step="0.01" min="0" required>
+          </div>
+          <div class="form-group">
+            <label for="condition">{{t_add_condition}} <span class="required">*</span></label>
+            <select id="condition" name="condition" required>
+              <option value="">{{t_add_select}}</option>
+              <option value="new">{{t_home_new}}</option>
+              <option value="used">{{t_home_used}}</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="stock">{{t_add_stock}}</label>
+            <input type="number" id="stock" name="stock" value="1" min="1">
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="brand">{{t_add_brand}}</label>
+            <input type="text" id="brand" name="brand">
+          </div>
+          <div class="form-group">
+            <label for="color">{{t_add_color}}</label>
+            <input type="text" id="color" name="color">
+          </div>
+          <div class="form-group">
+            <label for="weight">{{t_add_weight}} <span class="optional">{{t_add_discs}}</span></label>
+            <input type="text" id="weight" name="weight">
+          </div>
+        </div>
+        <div class="form-actions">
+          <a href="/dashboard" class="btn-secondary">{{t_add_cancel}}</a>
+          <button type="submit" class="btn-primary">{{t_add_btn}}</button>
+        </div>
+      </form>
+    </div>
+  </main>
+</body>
+</html>

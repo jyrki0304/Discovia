@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="{{t_html_lang}}">
+<head>
+  <meta charset="UTF-8">
+  <title>{{t_dash_title}}</title>
+  <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+  <nav class="navbar">
+    <a class="nav-logo" href="/">Discovia</a>
+    <div class="nav-links">
+      <a href="/">{{t_nav_browse}}</a>
+      <a href="/add-item">{{t_nav_add_item}}</a>
+      <a href="/logout">{{t_nav_logout}}</a>
+      <a href="/set-lang" class="btn-secondary btn-sm">{{t_lang_switch}}</a>
+    </div>
+  </nav>
+  <main class="container">
+    <div class="dashboard-header">
+      <div>
+        <h1>{{t_dash_welcome}} {{username}}!</h1>
+        <p class="shop-name">{{t_dash_your_shop}} <strong>{{shop_name}}</strong></p>
+        <p class="shop-desc">{{shop_desc}}</p>
+        <a href="/shop/{{shop_id}}" class="btn-secondary btn-sm">{{t_dash_view_shop}}</a>
+      </div>
+      <div class="stats-row">
+        <div class="stat-box"><span class="stat-number">{{item_count}}</span><span class="stat-label">{{t_dash_items_listed}}</span></div>
+        <div class="stat-box"><span class="stat-number">{{order_count}}</span><span class="stat-label">{{t_dash_orders}}</span></div>
+        <div class="stat-box"><span class="stat-number">€{{total_revenue}}</span><span class="stat-label">{{t_dash_revenue}}</span></div>
+      </div>
+    </div>
+    <section class="dashboard-section">
+      <div class="section-header">
+        <h2>{{t_dash_my_listings}}</h2>
+        <a href="/add-item" class="btn-primary btn-sm">{{t_dash_add_item}}</a>
+      </div>
+      <div class="table-wrapper">
+        <table class="data-table">
+          <thead><tr>
+            <th>{{t_dash_item_name}}</th><th>{{t_dash_category}}</th><th>{{t_dash_price}}</th>
+            <th>{{t_dash_condition}}</th><th>{{t_dash_stock}}</th><th>{{t_dash_action}}</th>
+          </tr></thead>
+          <tbody>{{items_html}}</tbody>
+        </table>
+      </div>
+    </section>
+    <section class="dashboard-section">
+      <h2>{{t_dash_orders_received}}</h2>
+      <div class="table-wrapper">
+        <table class="data-table">
+          <thead><tr>
+            <th>{{t_dash_item_name}}</th><th>{{t_dash_buyer_name}}</th><th>{{t_dash_buyer_email}}</th>
+            <th>{{t_dash_shipping}}</th><th>{{t_dash_total}}</th><th>{{t_dash_date}}</th>
+          </tr></thead>
+          <tbody>{{orders_html}}</tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+  <footer class="footer"><p>{{t_footer}}</p></footer>
+</body>
+</html>

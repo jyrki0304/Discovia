@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="{{t_html_lang}}">
+<head>
+  <meta charset="UTF-8">
+  <title>{{t_confirm_title}}</title>
+  <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+  <nav class="navbar">
+    <a class="nav-logo" href="/">Discovia</a>
+    <div class="nav-links">
+      <a href="/">{{t_nav_browse}}</a>
+      <a href="/set-lang" class="btn-secondary btn-sm">{{t_lang_switch}}</a>
+    </div>
+  </nav>
+  <main class="auth-page">
+    <div class="auth-card confirmation-card">
+      <div class="confirm-icon">&#10003;</div>
+      <h2>{{t_confirm_h2}}</h2>
+      <p class="auth-subtitle">{{t_confirm_thanks}} <strong>{{buyer_name}}</strong>! {{t_confirm_subtitle}}</p>
+      <div class="confirm-details">
+        <div class="confirm-row"><span>{{t_confirm_item}}</span><strong>{{item_name}}</strong></div>
+        <div class="confirm-row"><span>{{t_confirm_shipping}}</span><strong>{{shipping_method}}</strong></div>
+        <div class="confirm-row"><span>{{t_confirm_total}}</span><strong>€{{total}}</strong></div>
+      </div>
+      <p class="confirm-note">{{t_confirm_note}}</p>
+      <a href="/" class="btn-primary btn-full">{{t_confirm_keep}}</a>
+    </div>
+  </main>
+  <footer class="footer"><p>{{t_footer}}</p></footer>
+</body>
+</html>

@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+ <meta charset="UTF-8">
+ <title>Checkout - Discovia</title>
+ <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+
+ <nav class="navbar">
+ <a class="nav-logo" href="/">Discovia</a>
+ <div class="nav-links">
+ <a href="/">← Keep Browsing</a>
+ </div>
+ </nav>
+
+ <main class="container checkout-layout">
+
+ <!-- Left: Form -->
+ <div class="checkout-form-box">
+ <h2>Checkout</h2>
+
+ {{error}}
+
+ <form method="POST" action="/checkout/{{item_id}}">
+
+ <h3>Your Information</h3>
+
+ <label for="buyer_name">Full Name</label>
+ <input type="text" id="buyer_name" name="buyer_name" placeholder="Your name" required>
+
+ <label for="buyer_email">Email Address</label>
+ <input type="email" id="buyer_email" name="buyer_email" placeholder="you@example.com" required>
+
+ <label for="shipping_address">Shipping Address</label>
+ <textarea id="shipping_address" name="shipping_address" rows="3"
+ placeholder="Street address, City, State, ZIP" required></textarea>
+
+ <h3>Shipping Method</h3>
+ <div class="shipping-options">
+ {{shipping_html}}
+ </div>
+
+ <!-- Simple mock payment section -->
+ <h3>Payment <span class="demo-tag">Demo Mode</span></h3>
+ <p class="payment-note">In a real app, this is where you'd enter card details. For this demo, payment is simulated!</p>
+
+ <div class="form-row">
+ <div class="form-group">
+ <label>Card Number</label>
+ <input type="text" placeholder="1234 5678 9012 3456" maxlength="19" disabled>
+ </div>
+ <div class="form-group">
+ <label>Expiry</label>
+ <input type="text" placeholder="MM/YY" disabled>
+ </div>
+ <div class="form-group">
+ <label>CVV</label>
+ <input type="text" placeholder="123" disabled>
+ </div>
+ </div>
+
+ <button type="submit" class="btn-primary btn-full btn-large">Place Order</button>
+ </form>
+ </div>
+
+ <!-- Right: Order Summary -->
+ <div class="order-summary">
+ <h3>Order Summary</h3>
+ <div class="summary-item">
+ <span>{{item_name}}</span>
+ <span>€{{item_price}}</span>
+ </div>
+ <div class="summary-item">
+ <span>Sold by</span>
+ <span>{{shop_name}}</span>
+ </div>
+ <div class="summary-divider"></div>
+ <div class="summary-item summary-total">
+ <span>Total (incl. shipping)</span>
+ <span id="total-display">€{{item_price}} + shipping</span>
+ </div>
+ </div>
+
+ </main>
+
+ <footer class="footer">
+ <p>Discovia - Built with Python &amp; Airtable</p>
+ </footer>
+
+</body>
+</html>

@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="{{t_html_lang}}">
+<head>
+  <meta charset="UTF-8">
+  <title>{{t_login_title}}</title>
+  <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+  <nav class="navbar">
+    <a class="nav-logo" href="/">Discovia</a>
+    <div class="nav-links">
+      <a href="/">{{t_nav_browse}}</a>
+      <a href="/signup">{{t_nav_signup}}</a>
+      <a href="/set-lang" class="btn-secondary btn-sm">{{t_lang_switch}}</a>
+    </div>
+  </nav>
+  <main class="auth-page">
+    <div class="auth-card">
+      <h2>{{t_login_h2}}</h2>
+      <p class="auth-subtitle">{{t_login_subtitle}}</p>
+      {{error}}
+      <form method="POST" action="/login">
+        <label for="email">{{t_login_email}}</label>
+        <input type="email" id="email" name="email" placeholder="you@example.com" required>
+        <label for="password">{{t_login_password}}</label>
+        <input type="password" id="password" name="password" required>
+        <button type="submit" class="btn-primary btn-full">{{t_login_btn}}</button>
+      </form>
+      <p class="auth-switch">{{t_login_switch}} <a href="/signup">{{t_login_switch_link}}</a></p>
+      <div class="demo-hint">{{t_login_demo}} <strong>dan@discgolf.com</strong> / <strong>password123</strong></div>
+    </div>
+  </main>
+</body>
+</html>

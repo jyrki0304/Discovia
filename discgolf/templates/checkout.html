@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="{{t_html_lang}}">
+<head>
+  <meta charset="UTF-8">
+  <title>{{t_checkout_title}}</title>
+  <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+  <nav class="navbar">
+    <a class="nav-logo" href="/">Discovia</a>
+    <div class="nav-links">
+      <a href="/">{{t_nav_keep_browsing}}</a>
+      <a href="/set-lang" class="btn-secondary btn-sm">{{t_lang_switch}}</a>
+    </div>
+  </nav>
+  <main class="container checkout-layout">
+    <div class="checkout-form-box">
+      <h2>{{t_checkout_h2}}</h2>
+      {{error}}
+      <form method="POST" action="/checkout/{{item_id}}">
+        <h3>{{t_checkout_your_info}}</h3>
+        <label for="buyer_name">{{t_checkout_full_name}}</label>
+        <input type="text" id="buyer_name" name="buyer_name" required>
+        <label for="buyer_email">{{t_checkout_email}}</label>
+        <input type="email" id="buyer_email" name="buyer_email" required>
+        <label for="shipping_address">{{t_checkout_address}}</label>
+        <textarea id="shipping_address" name="shipping_address" rows="3" required></textarea>
+        <h3>{{t_checkout_shipping_method}}</h3>
+        <div class="shipping-options">{{shipping_html}}</div>
+        <h3>{{t_checkout_payment}} <span class="demo-tag">Demo</span></h3>
+        <p class="payment-note">{{t_checkout_demo_note}}</p>
+        <div class="form-row">
+          <div class="form-group"><label>{{t_checkout_card}}</label><input type="text" placeholder="1234 5678 9012 3456" disabled></div>
+          <div class="form-group"><label>{{t_checkout_expiry}}</label><input type="text" placeholder="MM/YY" disabled></div>
+          <div class="form-group"><label>{{t_checkout_cvv}}</label><input type="text" placeholder="123" disabled></div>
+        </div>
+        <button type="submit" class="btn-primary btn-full btn-large">{{t_checkout_place_order}}</button>
+      </form>
+    </div>
+    <div class="order-summary">
+      <h3>{{t_checkout_summary}}</h3>
+      <div class="summary-item"><span>{{item_name}}</span><span>€{{item_price}}</span></div>
+      <div class="summary-item"><span>{{t_checkout_sold_by}}</span><span>{{shop_name}}</span></div>
+      <div class="summary-divider"></div>
+      <div class="summary-item summary-total"><span>{{t_checkout_total}}</span><span>€{{item_price}} + shipping</span></div>
+    </div>
+  </main>
+  <footer class="footer"><p>{{t_footer}}</p></footer>
+</body>
+</html>

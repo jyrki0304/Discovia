@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="{{t_html_lang}}">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{t_home_title}}</title>
+  <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+<a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <nav class="navbar" aria-label="Main navigation">
+    <a class="nav-logo" href="/">Discovia</a>
+    <div class="nav-links">
+      <a href="/">{{t_nav_browse}}</a>
+      <a href="/favorites">{{t_nav_saved}}</a>
+      {{nav_extra}}
+      <a href="/set-lang" class="btn-secondary btn-sm">{{t_lang_switch}}</a>
+    </div>
+  </nav>
+
+  <section class="hero">
+    <h1>{{t_home_hero_h1}}</h1>
+    <p>{{t_home_hero_p}}</p>
+  </section>
+
+  <section class="filters-section">
+    <div class="filters-top">
+      <input type="text" id="search-input" placeholder="{{t_home_search}}" value="{{search_val}}">
+      <button type="button" class="btn-primary" id="filter-toggle-btn">⚙ {{t_home_filter}}</button>
+    </div>
+
+    <div class="filter-popup" id="filter-popup">
+      <form method="GET" action="/" id="filter-form">
+        <input type="hidden" name="search" id="search-hidden" value="{{search_val}}">
+
+        <div class="filter-row">
+          <div class="filter-group">
+            <label>{{t_home_all_categories}}</label>
+            <select name="category">
+              <option value="">{{t_home_all_categories}}</option>
+              <option value="disc" {{cat_disc}}>{{t_home_disc}}</option>
+              <option value="bag" {{cat_bag}}>{{t_home_bag}}</option>
+              <option value="accessory" {{cat_acc}}>{{t_home_accessory}}</option>
+            </select>
+          </div>
+
+          <div class="filter-group">
+            <label>{{t_home_any_condition}}</label>
+            <select name="condition">
+              <option value="">{{t_home_any_condition}}</option>
+              <option value="new" {{cond_new}}>{{t_home_new}}</option>
+              <option value="used" {{cond_used}}>{{t_home_used}}</option>
+            </select>
+          </div>
+
+          <div class="filter-group">
+            <label>{{t_home_color}}</label>
+            <input type="text" name="color" placeholder="{{t_home_color}}" value="{{color_val}}">
+          </div>
+
+          <div class="filter-group">
+            <label>{{t_home_brand}}</label>
+            <input type="text" name="brand" placeholder="{{t_home_brand}}" value="{{brand_val}}">
+          </div>
+
+          <div class="filter-group">
+            <label>{{t_home_min}} — {{t_home_max}}</label>
+            <div class="price-range">
+              <input type="number" name="min_price" placeholder="{{t_home_min}}" value="{{min_price_val}}" min="0" step="0.01">
+              <span>—</span>
+              <input type="number" name="max_price" placeholder="{{t_home_max}}" value="{{max_price_val}}" min="0" step="0.01">
+            </div>
+          </div>
+        </div>
+
+        <div class="filter-actions">
+          <button type="submit" class="btn-primary">{{t_home_filter}}</button>
+          <a href="/" class="btn-secondary">{{t_home_clear}}</a>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <main class="container" id="main-content">
+    <p class="results-count">{{item_count}} {{t_home_items_found}}</p>
+    <div class="items-grid">{{items_html}}</div>
+  </main>
+
+  <footer class="footer" role="contentinfo"><p>{{t_footer}}</p></footer>
+
+  <script>
+    const btn = document.getElementById('filter-toggle-btn');
+    const popup = document.getElementById('filter-popup');
+    const searchInput = document.getElementById('search-input');
+    const searchHidden = document.getElementById('search-hidden');
+
+    btn.addEventListener('click', function(e) {
+      e.stopPropagation();
+      popup.classList.toggle('open');
+    });
+
+    document.addEventListener('click', function(e) {
+      if (!popup.contains(e.target) && e.target !== btn) {
+        popup.classList.remove('open');
+      }
+    });
+
+    searchInput.addEventListener('input', function() {
+      searchHidden.value = searchInput.value;
+    });
+  </script>
+
+</body>
+</html>
